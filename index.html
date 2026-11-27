@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerCraft - Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0A0A14;color:#fff;display:flex}
+.sidebar{width:250px;background:linear-gradient(180deg,#131328,#0F0F1F);padding:28px 20px;position:fixed;height:100vh;border-right:1px solid #232344}
+.logo{font-size:26px;font-weight:900}.logo span{background:linear-gradient(90deg,#7c5cff,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tag{font-size:11px;background:#7c5cff22;color:#b8a8ff;padding:5px 10px;border-radius:20px;display:inline-block;margin:12px 0 22px}
+.menu a{display:flex;gap:10px;color:#9a9ab8;text-decoration:none;padding:13px 14px;border-radius:12px;margin-bottom:4px}
+.menu a.active{background:linear-gradient(90deg,#7c5cff,#5a3dff);color:#fff}
+.main{margin-left:250px;padding:32px 36px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top h1{font-size:30px}.top p{color:#9a9ab8;margin-top:5px}
+.btn{background:linear-gradient(90deg,#7c5cff,#00d4ff);color:#fff;border:none;padding:13px 22px;border-radius:12px;font-weight:700;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0}
+.card{background:linear-gradient(135deg,#171733,#1e1e40);border:1px solid #26264a;padding:20px;border-radius:18px}
+.card small{color:#9a9ab8}.card h2{font-size:30px;margin:8px 0}.card span{color:#4ade80;font-size:13px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.box{background:#15152e;border:1px solid #26264a;padding:22px;border-radius:20px}
+.phase{display:flex;gap:14px;background:#0F0F22;padding:14px;border-radius:14px;margin-top:14px;border:1px solid #232344}
+.num{width:42px;height:42px;background:linear-gradient(90deg,#7c5cff,#00d4ff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.skill{margin-top:16px}.bar{background:#26264a;height:8px;border-radius:10px;margin:6px 0;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#7c5cff,#00d4ff)}
+.task{display:flex;gap:10px;background:#0F0F22;padding:12px;border-radius:12px;margin-top:10px;align-items:center}
+input[type=text]{width:100%;padding:12px;border-radius:10px;background:#0F0F22;border:1px solid #2a2a4a;color:#fff;margin-top:12px}
+@media(max-width:900px){.sidebar{display:none}.main{margin-left:0}.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<div class="logo">Career<span>Craft</span> 🚀</div><div class="tag">✦ PROFESSIONAL EDITION</div>
+<div class="menu">
+<a href="index.html" class="active">📊 Dashboard</a>
+<a href="roadmap.html">🗺️ Roadmap Builder</a>
+<a href="#">🎯 Skills Tracker</a>
+<a href="#">💼 Jobs & Salary</a>
+<a href="#">📝 AI Resume</a>
+<a href="#">🏆 Certificates</a>
+</div>
+<div style="margin-top:25px;background:#1e1e3e;padding:16px;border-radius:14px"><b>🔥 5 Day Streak</b><p style="color:#9a9ab8;font-size:13px">Top 10% learners!</p><div class="bar"><div class="fill" style="width:65%"></div></div></div>
+</div>
+<div class="main">
+<div class="top"><div><h1>Welcome back, Future Star! 👋</h1><p>Your Data Scientist journey • 33% Complete</p></div><button class="btn" onclick="document.getElementById('goalBox').style.display='block'">+ New Goal</button></div>
+<div id="goalBox" style="display:none;background:#15152e;border:1px solid #7c5cff;padding:16px;border-radius:14px;margin-top:16px"><b>🎯 Add New Goal:</b><input type="text" id="goalInput" placeholder="Ex: Learn SQL Joins today..."><button class="btn" style="margin-top:10px" onclick="addGoal()">Save Goal ✅</button></div>
+<div class="cards">
+<div class="card"><small>SKILLS TO LEARN</small><h2>24</h2><span>↑ 4 this week</span></div>
+<div class="card"><small>COMPLETED</small><h2>8 / 24</h2><span>33% Done</span></div>
+<div class="card"><small>DAY STREAK 🔥</small><h2>5 Days</h2><span>Keep it up!</span></div>
+<div class="card"><small>EST. READY BY</small><h2>8 Months</h2><span>July 2027 • ₹8.5 LPA</span></div>
+</div>
+<div class="grid">
+<div class="box"><h3>🗺️ Your Roadmap - Data Scientist <a href="roadmap.html" style="color:#00d4ff;font-size:14px;float:right">View Full →</a></h3>
+<div class="phase"><div class="num">1</div><div><b>Phase 1: Foundations ✅</b><p style="color:#9a9ab8;font-size:14px">Python, Maths, Excel • Completed</p></div></div>
+<div class="phase"><div class="num">2</div><div><b>Phase 2: Core Skills 🔥</b><p style="color:#9a9ab8;font-size:14px">SQL, Pandas, ML • In Progress - 60%</p></div></div>
+<div class="phase"><div class="num">3</div><div><b>Phase 3: Projects 🔒</b><p style="color:#9a9ab8;font-size:14px">3 Projects + Portfolio</p></div></div>
+</div>
+<div><div class="box"><h3>🎯 Skills Progress</h3><div class="skill">Python<div class="bar"><div class="fill" style="width:80%"></div></div>80%</div><div class="skill">SQL<div class="bar"><div class="fill" style="width:60%"></div></div>60%</div><div class="skill">Machine Learning<div class="bar"><div class="fill" style="width:20%"></div></div>20%</div></div>
+<div class="box" style="margin-top:16px"><h3>✅ Today's Tasks</h3><label class="task"><input type="checkbox" onclick="tick(this)"> Watch 1 Python Video</label><label class="task"><input type="checkbox" onclick="tick(this)"> Solve 5 SQL Questions</label><label class="task"><input type="checkbox" onclick="tick(this)"> Update GitHub README</label><div id="taskList"></div><p id="msg" style="color:#4ade80;margin-top:10px;font-weight:600"></p></div></div>
+</div></div>
+<script>
+function tick(b){ if(b.checked) document.getElementById('msg').innerText='Great! +10 XP Earned 🎉'; }
+function addGoal(){ let v=document.getElementById('goalInput').value; if(!v) return alert('Type a goal first!'); let d=document.createElement('label'); d.className='task'; d.innerHTML='<input type=checkbox onclick=tick(this)> '+v; document.getElementById('taskList').appendChild(d); document.getElementById('goalBox').style.display='none'; alert('Goal Added! 🎉'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerCraft - Skills Tracker</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0A0A14;color:#fff;display:flex}
+.sidebar{width:250px;background:linear-gradient(180deg,#131328,#0F0F1F);padding:28px 20px;position:fixed;height:100vh;border-right:1px solid #232344}
+.logo{font-size:26px;font-weight:900}.logo span{background:linear-gradient(90deg,#7c5cff,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tag{font-size:11px;background:#7c5cff22;color:#b8a8ff;padding:5px 10px;border-radius:20px;display:inline-block;margin:12px 0 22px}
+.menu a{display:flex;gap:10px;color:#9a9ab8;text-decoration:none;padding:13px 14px;border-radius:12px;margin-bottom:4px}
+.menu a.active{background:linear-gradient(90deg,#7c5cff,#5a3dff);color:#fff}
+.main{margin-left:250px;padding:32px 36px;width:100%}
+.top h1{font-size:30px}.top p{color:#9a9ab8;margin-top:5px}
+.search{width:100%;padding:14px 16px;background:#15152e;border:1px solid #2a2a4a;border-radius:14px;color:#fff;margin:20px 0;font-size:15px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{padding:10px 18px;border-radius:20px;border:1px solid #2a2a4a;background:#15152a;color:#ccc;cursor:pointer;font-weight:600}
+.filters button.active{background:#fff;color:#000}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+.card{background:#15152e;border:1px solid #26264a;padding:18px;border-radius:16px}.card h2{font-size:28px;margin-top:6px}.card small{color:#9a9ab8}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skill{background:#15152e;border:1px solid #26264a;padding:20px;border-radius:18px}
+.skill.done{border-color:#4ade80;background:#12261c}
+.icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px}
+.bar{background:#26264a;height:7px;border-radius:10px;margin:12px 0;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#7c5cff,#00d4ff)}
+.btn{width:100%;padding:11px;border:none;border-radius:10px;background:linear-gradient(90deg,#7c5cff,#00d4ff);color:#fff;font-weight:700;cursor:pointer}
+.btn.done{background:#4ade80;color:#000}
+.badge{font-size:11px;padding:4px 10px;border-radius:20px;background:#ffffff15}
+@media(max-width:900px){.sidebar{display:none}.main{margin-left:0}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<div class="logo">Career<span>Craft</span> 🚀</div><div class="tag">✦ PROFESSIONAL EDITION</div>
+<div class="menu">
+<a href="index.html">📊 Dashboard</a>
+<a href="roadmap.html">🗺️ Roadmap Builder</a>
+<a href="skills.html" class="active">🎯 Skills Tracker</a>
+<a href="#">💼 Jobs & Salary</a>
+<a href="#">📝 AI Resume</a>
+<a href="#">🏆 Certificates</a>
+</div>
+</div>
+<div class="main">
+<div class="top"><h1>Skills Tracker 🎯</h1><p>Master 24 skills • Tick when done • Watch your progress grow</p></div>
+<input class="search" id="search" placeholder="🔍 Search skill... Ex: Python, SQL, ML" onkeyup="searchSkill()">
+<div class="filters"><button class="active" onclick="filterSkill(this,'all')">All Skills</button><button onclick="filterSkill(this,'done')">✅ Completed</button><button onclick="filterSkill(this,'todo')">🔥 To Learn</button></div>
+<div class="stats">
+<div class="card"><small>COMPLETED</small><h2><span id="doneCount">8</span> / 24</h2></div>
+<div class="card"><small>OVERALL PROGRESS</small><h2 id="pct">33%</h2></div>
+<div class="card"><small>YOUR LEVEL</small><h2>🥉 Beginner →</h2></div>
+</div>
+<div class="grid" id="grid">
+<div class="skill done" data-name="python"><div class="icon" style="background:#3776ab33">🐍</div><h3>Python <span class="badge">✅ Done</span></h3><p style="color:#9a9ab8;font-size:13px;margin:6px 0">Programming • 40 hrs • CodeWithHarry</p><div class="bar"><div class="fill" style="width:100%"></div></div><button class="btn done" onclick="toggle(this)">✅ Completed</button></div>
+<div class="skill done" data-name="sql"><div class="icon" style="background:#00d4ff33">🗄️</div><h3>SQL <span class="badge">✅ Done</span></h3><p style="color:#9a9ab8;font-size:13px;margin:6px 0">Database • 25 hrs • Apna College</p><div class="bar"><div class="fill" style="width:100%"></div></div><button class="btn done" onclick="toggle(this)">✅ Completed</button></div>
+<div class="skill" data-name="machine learning"><div class="icon" style="background:#7c5cff33">🤖</div><h3>Machine Learning</h3><p style="color:#9a9ab8;font-size:13px;margin:6px 0">AI • 60 hrs • Andrew Ng</p><div class="bar"><div class="fill" style="width:20%"></div></div><button class="btn" onclick="toggle(this)">Mark as Done →</button></div>
+<div class="skill" data-name="html css"><div class="icon" style="background:#ff6b3533">🌐</div><h3>HTML & CSS</h3><p style="color:#9a9ab8;font-size:13px;margin:6px 0">Web • 20 hrs • Apna College</p><div class="bar"><div class="fill" style="width:50%"></div></div><button class="btn" onclick="toggle(this)">Mark as Done →</button></div>
+<div class="skill" data-name="excel"><div class="icon" style="background:#4ade8033">📊</div><h3>Excel & Power BI</h3><p style="color:#9a9ab8;font-size:13px;margin:6px 0">Data • 15 hrs • FreeCodeCamp</p><div class="bar"><div class="fill" style="width:0%"></div></div><button class="btn" onclick="toggle(this)">Mark as Done →</button></div>
+<div class="skill" data-name="git github"><div class="icon" style="background:#ffffff22">💻</div><h3>Git & GitHub</h3><p style="color:#9a9ab8;font-size:13px;margin:6px 0">Tools • 10 hrs • Kunal Kushwaha</p><div class="bar"><div class="fill" style="width:70%"></div></div><button class="btn" onclick="toggle(this)">Mark as Done →</button></div>
+</div>
+</div>
+<script>
+let done=8;
+function toggle(b){ let card=b.closest('.skill'); let isDone=card.classList.toggle('done'); if(isDone){done++; b.innerText='✅ Completed'; b.classList.add('done');} else {done--; b.innerText='Mark as Done →'; b.classList.remove('done');} document.getElementById('doneCount').innerText=done; document.getElementById('pct').innerText=Math.round(done/24*100)+'%'; }
+function searchSkill(){ let q=document.getElementById('search').value.toLowerCase(); document.querySelectorAll('.skill').forEach(s=>{ s.style.display=s.dataset.name.includes(q)?'block':'none'; }); }
+function filterSkill(btn,type){ document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.querySelectorAll('.skill').forEach(s=>{ if(type=='all') s.style.display='block'; if(type=='done') s.style.display=s.classList.contains('done')?'block':'none'; if(type=='todo') s.style.display=!s.classList.contains('done')?'block':'none'; }); }
+</script>
+</body>
+</html>

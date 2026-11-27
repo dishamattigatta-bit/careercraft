@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerCraft - AI Resume Builder</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0A0A14;color:#fff;display:flex}
+.sidebar{width:250px;background:linear-gradient(180deg,#131328,#0F0F1F);padding:28px 20px;position:fixed;height:100vh;border-right:1px solid #232344}
+.logo{font-size:26px;font-weight:900}.logo span{background:linear-gradient(90deg,#7c5cff,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tag{font-size:11px;background:#7c5cff22;color:#b8a8ff;padding:5px 10px;border-radius:20px;display:inline-block;margin:12px 0 22px}
+.menu a{display:flex;gap:10px;color:#9a9ab8;text-decoration:none;padding:13px 14px;border-radius:12px;margin-bottom:4px}
+.menu a.active{background:linear-gradient(90deg,#7c5cff,#5a3dff);color:#fff}
+.main{margin-left:250px;padding:32px 36px;width:100%}
+.top h1{font-size:30px}.top p{color:#9a9ab8;margin-top:5px}
+.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;margin-top:20px}
+.box{background:#15152e;border:1px solid #26264a;padding:22px;border-radius:20px}
+label{font-size:13px;color:#9a9ab8;display:block;margin-top:14px}
+input,textarea,select{width:100%;padding:12px;background:#0F0F22;border:1px solid #2a2a4a;border-radius:10px;color:#fff;margin-top:6px;font-size:14px}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(90deg,#7c5cff,#00d4ff);color:#fff;font-weight:700;cursor:pointer;margin-top:16px}
+.btn2{padding:10px 16px;border-radius:10px;border:1px solid #7c5cff;background:#7c5cff22;color:#fff;cursor:pointer;font-weight:600}
+.preview{background:#fff;color:#111;padding:28px;border-radius:14px;min-height:520px}
+.preview h2{font-size:24px}.preview h4{color:#7c5cff;margin-top:16px;border-bottom:2px solid #eee;padding-bottom:4px}
+.preview p,.preview li{font-size:14px;line-height:1.6}
+.score{font-size:42px;font-weight:900;background:linear-gradient(90deg,#7c5cff,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.bar{background:#eee;height:8px;border-radius:10px;margin:8px 0}.fill{height:100%;background:linear-gradient(90deg,#7c5cff,#00d4ff);width:78%}
+@media(max-width:900px){.sidebar{display:none}.main{margin-left:0}.grid{grid-template-columns:1fr}}
+@media print{body{background:#fff}.sidebar,.form{display:none!important}.main{margin:0;padding:0}.preview{border:none}}
+</style>
+</head>
+<body>
+<div class="sidebar"><div class="logo">Career<span>Craft</span> 🚀</div><div class="tag">✦ PROFESSIONAL EDITION</div>
+<div class="menu"><a href="index.html">📊 Dashboard</a><a href="roadmap.html">🗺️ Roadmap Builder</a><a href="skills.html">🎯 Skills Tracker</a><a href="jobs.html">💼 Jobs & Salary</a><a href="resume.html" class="active">📝 AI Resume</a><a href="#">🏆 Certificates</a></div></div>
+<div class="main"><div class="top"><h1>AI Resume Builder 📝</h1><p>Type your details → Live Preview → Download as PDF</p></div>
+<div class="grid">
+<div class="box form">
+<h3>✍️ Your Details</h3>
+<label>Full Name</label><input id="name" value="Your Name" onkeyup="update()">
+<label>Career Goal</label><select id="role" onchange="update()"><option>Data Scientist</option><option>Data Analyst</option><option>Python Developer</option><option>ML Engineer</option></select>
+<label>Email</label><input id="email" value="you@gmail.com" onkeyup="update()">
+<label>Phone</label><input id="phone" value="+91 98765 43210" onkeyup="update()">
+<label>Top 3 Skills (comma)</label><input id="skills" value="Python, SQL, Machine Learning" onkeyup="update()">
+<label>Your Best Project</label><input id="project" value="CareerCraft - Full Stack Career Platform" onkeyup="update()">
+<label>About You</label><textarea id="about" rows="3" onkeyup="update()">Passionate student learning Data Science. Built CareerCraft using Python, Flask & SQLite.</textarea>
+<button class="btn" onclick="aiFix()">✨ AI Improve My Resume</button>
+<button class="btn" style="background:#111;border:1px solid #444" onclick="window.print()">⬇️ Download / Print PDF</button>
+</div>
+<div><div class="box" style="padding:16px;display:flex;justify-content:space-between;align-items:center"><div><b>Resume Score</b><p style="color:#9a9ab8;font-size:13px">ATS Friendly Check</p></div><div style="text-align:right"><div class="score" id="score">78/100</div><div class="bar"><div class="fill"></div></div><small style="color:#4ade80">Good! Add 1 more project → 90+</small></div></div>
+<div class="preview" id="preview">
+<h2 id="pName">Your Name</h2><p id="pRole" style="color:#7c5cff;font-weight:700">Data Scientist</p><p id="pContact" style="color:#666">you@gmail.com • +91 98765 43210</p>
+<h4>ABOUT</h4><p id="pAbout">Passionate student learning Data Science...</p>
+<h4>SKILLS</h4><p id="pSkills">Python • SQL • Machine Learning</p>
+<h4>PROJECTS</h4><ul><li id="pProject">CareerCraft - Full Stack Career Platform</li><li>Parking Management System - HTML Project</li></ul>
+<h4>EDUCATION</h4><p>BCA / B.Sc - Computer Science • 2024 - 2027</p>
+</div></div>
+</div></div>
+<script>
+function update(){
+document.getElementById('pName').innerText=document.getElementById('name').value||'Your Name';
+document.getElementById('pRole').innerText=document.getElementById('role').value;
+document.getElementById('pContact').innerText=document.getElementById('email').value+' • '+document.getElementById('phone').value;
+document.getElementById('pAbout').innerText=document.getElementById('about').value;
+document.getElementById('pSkills').innerText=document.getElementById('skills').value.split(',').join(' • ');
+document.getElementById('pProject').innerText=document.getElementById('project').value;
+let s=70+document.getElementById('name').value.length; if(s>95)s=95; document.getElementById('score').innerText=s+'/100';
+}
+function aiFix(){
+document.getElementById('about').value='Highly motivated Data Science student with hands-on experience in Python, SQL and Machine Learning. Built 2 full-stack projects including CareerCraft with Flask + SQLite. Strong problem-solving skills and eager to contribute as a Data Scientist intern.';
+document.getElementById('skills').value='Python, SQL, Machine Learning, Flask, DBMS, HTML/CSS';
+update(); alert('✨ AI Improved Your Resume! Score increased!');
+}
+</script></body></html>

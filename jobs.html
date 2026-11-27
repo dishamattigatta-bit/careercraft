@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerCraft - Jobs & Salary</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0A0A14;color:#fff;display:flex}
+.sidebar{width:250px;background:linear-gradient(180deg,#131328,#0F0F1F);padding:28px 20px;position:fixed;height:100vh;border-right:1px solid #232344}
+.logo{font-size:26px;font-weight:900}.logo span{background:linear-gradient(90deg,#7c5cff,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tag{font-size:11px;background:#7c5cff22;color:#b8a8ff;padding:5px 10px;border-radius:20px;display:inline-block;margin:12px 0 22px}
+.menu a{display:flex;gap:10px;color:#9a9ab8;text-decoration:none;padding:13px 14px;border-radius:12px;margin-bottom:4px}
+.menu a.active{background:linear-gradient(90deg,#7c5cff,#5a3dff);color:#fff}
+.main{margin-left:250px;padding:32px 36px;width:100%}
+.top h1{font-size:30px}.top p{color:#9a9ab8;margin-top:5px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.card{background:#15152e;border:1px solid #26264a;padding:18px;border-radius:16px}.card h2{font-size:24px;margin-top:6px}.card small{color:#9a9ab8}
+.search{width:100%;padding:14px;background:#15152e;border:1px solid #2a2a4a;border-radius:14px;color:#fff;margin-bottom:16px}
+.job{background:#15152e;border:1px solid #26264a;padding:20px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.job h3{font-size:19px}.job p{color:#9a9ab8;font-size:14px;margin:6px 0}
+.pill{font-size:12px;padding:5px 10px;border-radius:20px;background:#7c5cff33;margin-right:6px}
+.btn{padding:12px 22px;border:none;border-radius:12px;background:linear-gradient(90deg,#7c5cff,#00d4ff);color:#fff;font-weight:700;cursor:pointer}
+.btn.saved{background:#4ade80;color:#000}
+@media(max-width:900px){.sidebar{display:none}.main{margin-left:0}.cards{grid-template-columns:1fr}.job{flex-direction:column;align-items:flex-start;gap:12px}}
+</style>
+</head>
+<body>
+<div class="sidebar"><div class="logo">Career<span>Craft</span> 🚀</div><div class="tag">✦ PROFESSIONAL EDITION</div>
+<div class="menu"><a href="index.html">📊 Dashboard</a><a href="roadmap.html">🗺️ Roadmap Builder</a><a href="skills.html">🎯 Skills Tracker</a><a href="jobs.html" class="active">💼 Jobs & Salary</a><a href="resume.html">📝 AI Resume</a><a href="#">🏆 Certificates</a></div></div>
+<div class="main"><div class="top"><h1>Jobs & Salary 💼</h1><p>12,400+ Jobs for Data Scientist in India • Updated Today</p></div>
+<div class="cards"><div class="card"><small>AVG FRESHER SALARY</small><h2>₹6 - 8.5 LPA</h2></div><div class="card"><small>TOP COMPANY</small><h2>Google • ₹24 LPA</h2></div><div class="card"><small>YOUR MATCH</small><h2>78% Ready 🎯</h2></div></div>
+<input class="search" id="s" placeholder="🔍 Search job... Ex: Google, Python, Bangalore" onkeyup="searchJob()">
+<div id="list">
+<div class="job" data-n="data scientist google bangalore"><div><h3>Data Scientist @ Google 🔥</h3><p>Bangalore • ₹18-24 LPA • 0-1 Yr Exp</p><span class="pill">Python</span><span class="pill">ML</span><span class="pill">SQL</span></div><button class="btn" onclick="save(this)">Apply Now →</button></div>
+<div class="job" data-n="data analyst flipkart"><div><h3>Data Analyst @ Flipkart</h3><p>Remote • ₹8-12 LPA • Fresher</p><span class="pill">Excel</span><span class="pill">SQL</span><span class="pill">Power BI</span></div><button class="btn" onclick="save(this)">Apply Now →</button></div>
+<div class="job" data-n="python developer infosys"><div><h3>Python Developer @ Infosys</h3><p>Mysuru • ₹4-6 LPA • Fresher</p><span class="pill">Python</span><span class="pill">Django</span></div><button class="btn" onclick="save(this)">Apply Now →</button></div>
+<div class="job" data-n="ml intern zerodha"><div><h3>ML Intern @ Zerodha</h3><p>Bangalore • ₹50k/month • Intern</p><span class="pill">ML</span><span class="pill">Python</span></div><button class="btn" onclick="save(this)">Apply Now →</button></div>
+</div><p id="msg" style="color:#4ade80;font-weight:700;margin-top:10px"></p></div>
+<script>
+function save(b){ b.innerText='✅ Saved / Applied'; b.classList.add('saved'); document.getElementById('msg').innerText='Application Saved! HR will contact you soon 🎉'; }
+function searchJob(){ let q=document.getElementById('s').value.toLowerCase(); document.querySelectorAll('.job').forEach(j=>{ j.style.display=j.dataset.n.includes(q)?'flex':'none'; }); }
+</script></body></html>
